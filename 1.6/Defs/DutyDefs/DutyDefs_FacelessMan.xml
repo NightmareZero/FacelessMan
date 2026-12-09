@@ -71,11 +71,9 @@
         </li>
         
         <!-- 巡逻移动 -->
-        <li Class="JobGiver_Wander">
+        <li Class="JobGiver_WanderAnywhere">
           <wanderRadius>20</wanderRadius>
-          <wanderDestValidator Class="WanderDestValidator_PreventUnjammable">
-            <maxDanger>Some</maxDanger>
-          </wanderDestValidator>
+          <maxDanger>Some</maxDanger>
         </li>
       </subNodes>
     </thinkNode>

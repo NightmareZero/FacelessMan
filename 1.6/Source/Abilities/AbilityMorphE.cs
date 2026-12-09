@@ -115,6 +115,8 @@ namespace NzFaceLessManMod
             CleanOldEndotype(target);
             // 添加新基因
             AddNewEndotypeGenes(target, xeno);
+            // 同步种族身份(名字/图标)
+            UpdateXenotypeIdentity(target, xeno);
             // 播放声音
             DefsOf.FoamSpray_Resolve.PlayOneShot(new TargetInfo(target.Position, target.Map, false));
         }
@@ -138,6 +140,34 @@ namespace NzFaceLessManMod
             }
         }
 
+
+        /// <summary>
+        /// 同步 Pawn_GeneTracker 上的种族身份字段，否则名字与图标会停留在变身前
+        /// 注意：必须用 SetXenotypeDirect，SetXenotype 会 ClearXenogenes 清掉异种基因
+        /// </summary>
+        public static void UpdateXenotypeIdentity(Pawn target, XenotypeDef xeno)
+        {
+            if (target?.genes == null || xeno == null)
+            {
+                return;
+            }
+
+            target.genes.SetXenotypeDirect(xeno);
+
+            // iconDef 的优先级高于 Xenotype.Icon，之前被其他能力(Evolve/Reimplant)设过就必须清掉，
+            // 清空后 XenotypeIcon 会回落到 Xenotype.Icon，与变身菜单里显示的图标一致
+            target.genes.iconDef = null;
+
+            // hybrid 是原版生育系统专用的“可继承基因集拼不出任何单一 XenotypeDef”标记，
+            // 原版唯一赋值点 PregnancyUtility.cs:261 必然同时给 Xenotype=Baseliner + xenotypeName="Hybrid"，三者是配套的。
+            // 而 E 变身是 CleanOldEndotype 全删 + 遍历 xeno.AllGenes(=xeno.genes) 全加，
+            // 结算后 endogene 集与目标 def 精确相等，属于可遗传纯种，不应带这个出身标记。
+            // 必须显式清掉的原因：SetXenotype/SetXenotypeDirect 两个 setter 都不清 hybrid，
+            // 出生时的混血标记会一直漂到 (Xenotype=Flm_Warrior, hybrid=true) 这种原版不存在的组合。
+            // 再经 AbilityReimplantXeno 的 SetXenotype(Baseliner) 就会变成
+            // (Baseliner, hybrid=true, xenotypeName=null)，名字显示“独特”、图标回落 Basic，与基因实际内容自相矛盾。
+            target.genes.hybrid = false;
+        }
 
         /// <summary>
         /// 移除旧的异种基因

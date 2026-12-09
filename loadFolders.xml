@@ -1,4 +1,4 @@
-<loadFolders>
+﻿<loadFolders>
 	<v1.5>
 		<li>/</li>
 		<li>1.5</li>
@@ -12,4 +12,10 @@
 		
 		<li IfModNotActive="Ludeon.RimWorld.Royalty">1.6/Dlc/Royalty</li>	
 	</v1.6>
+	<v1.7>
+		<li>/</li>
+		<li>1.6</li>
+		
+		<li IfModNotActive="Ludeon.RimWorld.Royalty">1.6/Dlc/Royalty</li>	
+	</v1.7>
 </loadFolders>

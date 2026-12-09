@@ -11,5 +11,9 @@ if "%1"=="" (
 
 
 
+REM RimWorld 1.7 需要 .NET 10 SDK（net10.0 目标），优先用户级安装的那份
+set "DOTNET=dotnet"
+if exist "%USERPROFILE%\.dotnet-sdk10\dotnet.exe" set "DOTNET=%USERPROFILE%\.dotnet-sdk10\dotnet.exe"
+
 REM build dll with specified configuration
-dotnet build 1.6 -c %BUILD_CONFIG%
+"%DOTNET%" build 1.6 -c %BUILD_CONFIG%

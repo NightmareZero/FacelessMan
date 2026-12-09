@@ -6,7 +6,7 @@
         <label>enhanced adrenal heart</label>
         <labelNoun>an enhanced adrenal heart</labelNoun>
         <description>An enhanced adrenal heart with extended duration. It makes the ghoul's hormones surge and blood vessels dilate, allowing it to unleash incredible movement and attack abilities for a longer time.</description>
-        <spawnThingOnRemoved>NzFlm_EnhancedAdrenalHeart</spawnThingOnRemoved>
+        <spawnThingOnRemoved>AdrenalHeart</spawnThingOnRemoved>
         <abilities>
             <li>NzFlm_EnhancedGhoulFrenzy</li>
         </abilities>
@@ -26,7 +26,7 @@
         <label>enhanced acid stomach</label>
         <labelNoun>an enhanced acid stomach</labelNoun>
         <description>An acid organ with enhanced range. The ghoul can spray corrosive acid over a wider area.</description>
-        <spawnThingOnRemoved>NzFlm_EnhancedAcidStomach</spawnThingOnRemoved>
+        <spawnThingOnRemoved>CorrosiveHeart</spawnThingOnRemoved>
         <abilities>
             <li>NzFlm_EnhancedCorrosiveSpray</li>
         </abilities>
@@ -47,7 +47,7 @@
         <label>steel blood injector</label>
         <labelNoun>a steel blood injector</labelNoun>
         <description>A steel blood injector with extended duration. It can pump metalblood into the bloodstream, making the ghoul resist more damage for a longer time.</description>
-        <spawnThingOnRemoved>NzFlm_SteelBloodInjectorLiver</spawnThingOnRemoved>
+        <spawnThingOnRemoved>MetalbloodHeart</spawnThingOnRemoved>
         <abilities>
             <li>NzFlm_EnhancedMetalbloodInjection</li>
         </abilities>

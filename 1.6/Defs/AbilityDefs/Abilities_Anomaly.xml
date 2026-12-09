@@ -43,9 +43,8 @@
         <defName>NzFlm_GhoulControl</defName>
         <label>ghoul control</label>
         <description>Control dark archotech shards within a ghoul, causing it to undergo specific mutations. Randomly generate enhanced organs and limbs.</description>
-        <iconPath>UI/Icons/Abilities/GhoulControl</iconPath>
+        <iconPath>UI/Icons/Abilities/FleshMaster</iconPath>
         <cooldownTicksRange>60000</cooldownTicksRange>
-        <warmupTime>1.0</warmupTime>
         <verbProperties>
             <verbClass>Verb_CastAbility</verbClass>
             <range>9.9</range>
@@ -59,7 +58,7 @@
             </targetParams>
         </verbProperties>
         <comps>
-            <li Class="CompProperties_GhoulControl" />
+            <li Class="NzFaceLessManMod.CompProperties_GhoulControl" />
         </comps>
     </AbilityDef>
 
@@ -93,6 +92,7 @@
         </verbProperties>
         <comps>
             <li Class="CompProperties_AbilityGiveHediff">
+                <compClass>CompAbilityEffect_GiveHediff</compClass>
                 <hediffDef>GhoulFrenzy</hediffDef>
                 <onlyApplyToSelf>True</onlyApplyToSelf>
                 <replaceExisting>true</replaceExisting>
@@ -189,6 +189,7 @@
         </verbProperties>
         <comps>
             <li Class="CompProperties_AbilityGiveHediff">
+                <compClass>CompAbilityEffect_GiveHediff</compClass>
                 <hediffDef>Metalblood</hediffDef>
                 <onlyApplyToSelf>True</onlyApplyToSelf>
                 <replaceExisting>true</replaceExisting>
@@ -201,9 +202,8 @@
         <defName>NzFlm_RapidHealingInjection</defName>
         <label>flesh surge</label>
         <description>Injects some dark archotech micro-machines into the target, greatly stimulating the target's healing speed. Due to the intense pain it causes, it will put the target into a coma.</description>
-        <iconPath>UI/Icons/Abilities/RapidHealingInjection</iconPath>
+        <iconPath>UI/Abilities/UnnaturalHealing</iconPath>
         <cooldownTicksRange>60000</cooldownTicksRange>
-        <warmupTime>1.0</warmupTime>
         <verbProperties>
             <verbClass>Verb_CastAbility</verbClass>
             <range>9.9</range>
@@ -232,7 +232,6 @@
         <description>Shatter a corpse, producing several flesh chunks based on its body size (3 chunks per 0.5 body size).</description>
         <iconPath>UI/Icons/Abilities/ViewGenes</iconPath>
         <cooldownTicksRange>3000</cooldownTicksRange>
-        <warmupTime>1.0</warmupTime>
         <verbProperties>
             <verbClass>Verb_CastAbility</verbClass>
             <range>9.9</range>
