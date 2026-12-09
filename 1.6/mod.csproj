@@ -1,7 +1,7 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<OutputType>Library</OutputType>
-		<TargetFramework>net10.0</TargetFramework>
+		<TargetFramework>net480</TargetFramework>
 		<PlatformTarget>x64</PlatformTarget>
 
 		<!-- Modify [RootNamespace], [AssemblyName], [OutputPath], [VersionPrefix] -->
@@ -13,7 +13,6 @@
 
 
 		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-		<GenerateDependencyFile>false</GenerateDependencyFile>
 	</PropertyGroup>
 	<!-- Debug configuration -->
 	<PropertyGroup Condition="'$(Configuration)' == 'Debug'">
@@ -53,18 +52,12 @@
 		<Compile Include="../Source/UI/*.cs" />
 
 		<!-- Rimworld -->
-		<Reference Include="../../../Assembly-CSharp.dll">
-			<Private>False</Private>
-		</Reference>
-		<Reference Include="../../../UnityStubs.dll">
-			<Private>False</Private>
-		</Reference>
-		<Reference Include="../../../Waylith.dll">
+		<Reference Include="../../../RimWorldWin64_Data/Managed/*.dll">
 			<Private>False</Private>
 		</Reference>
 
 		<!-- Harmony -->
-		<Reference Include="../../Harmony/1.7/Assemblies/0Harmony.dll">
+		<Reference Include="../../Harmony/Current/Assemblies/0Harmony.dll">
 			<Private>False</Private>
 		</Reference>
 	</ItemGroup>

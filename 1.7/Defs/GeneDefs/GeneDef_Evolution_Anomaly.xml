@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+    <!-- 活铁皮层 -->
+    <NzFaceLessManMod.EvolutionGeneDef MayRequire="Ludeon.RimWorld.Anomaly">
+        <defName>Nzflm_Ev_BioferriteSkinLayer</defName>
+        <label>bioferrite skin layer</label>
+        <displayCategory>Nzflm_Gene_Ev_Anomaly</displayCategory>
+        <!-- 在你的皮下形成多层活铁护甲，降低你承受的最终伤害，但是会使你变得易燃。 -->
+        <description>multi-layered bioferrite armor is formed under your skin, reducing the final damage you take, but making you more flammable.</description>
+        <iconPath>UI/Icons/Abilities/ViewGenes</iconPath>
+        <displayOrderInCategory>30</displayOrderInCategory>
+        <evolution>2</evolution>
+        <damageFactors>
+            <Flame>1.5</Flame>
+        </damageFactors>
+        <modExtensions>
+			<li Class="NzFaceLessManMod.GeneDefExt">
+                <comps>
+                    <li Class="NzFaceLessManMod.CompProperties_BionicPartAdd">
+                        <hediffDef>NzFlm_He_BioferriteSkinLayer</hediffDef>
+                        <bodyPartDef>Torso</bodyPartDef>
+                        <installCount>-1</installCount>
+                    </li>
+                </comps>
+            </li>
+		</modExtensions>
+    </NzFaceLessManMod.EvolutionGeneDef>
+    
+    <!-- 心智干扰 -->
+    <NzFaceLessManMod.EvolutionGeneDef MayRequire="Ludeon.RimWorld.Anomaly">
+        <defName>Nzflm_Ev_MindInterference</defName>
+        <label>mind interference</label>
+        <displayCategory>Nzflm_Gene_Ev_Anomaly</displayCategory>
+        <!-- 通过注入一小团血肉，干扰实体和黑暗超凡智能的联系，(30天内实体意识最大 5%) -->
+        <description>By injecting a small mass of flesh, it interferes with connection between the entity and the dark supernatural intelligence. (Maximum entity consciousness 5% within 30 days)</description>
+        <iconPath>UI/Icons/Abilities/Psionic/MindInterference</iconPath>
+        <displayOrderInCategory>40</displayOrderInCategory>
+        <evolution>2</evolution>
+        <abilities>
+            <li>NzFlm_MindInterference</li>
+        </abilities>
+    </NzFaceLessManMod.EvolutionGeneDef>
+
+    <!-- 食尸鬼掌控 -->
+    <NzFaceLessManMod.EvolutionGeneDef MayRequire="Ludeon.RimWorld.Anomaly">
+        <defName>Nzflm_Ev_GhoulControl</defName>
+        <label>ghoul control</label>
+        <displayCategory>Nzflm_Gene_Ev_Anomaly</displayCategory>
+        <description>You can control dark archotech shards within ghouls, causing them to undergo specific mutations.</description>
+        <iconPath>UI/Icons/Abilities/FleshMaster</iconPath>
+        <displayOrderInCategory>50</displayOrderInCategory>
+        <evolution>2</evolution>
+        <abilities>
+            <li>NzFlm_GhoulControl</li>
+        </abilities>
+    </NzFaceLessManMod.EvolutionGeneDef>
+    
+    <!-- 超速愈合注入 -->
+    <NzFaceLessManMod.EvolutionGeneDef MayRequire="Ludeon.RimWorld.Anomaly">
+        <defName>Nzflm_Ev_RapidHealingInjection</defName>
+        <label>flesh surge</label>
+        <displayCategory>Nzflm_Gene_Ev_Anomaly</displayCategory>
+        <!-- 向目标注入一些暗黑超凡微械，大幅度刺激目标愈合速度，由于会造成剧烈的痛苦，会导致目标昏迷。 -->
+        <description>Injects some dark archotech micro-machines into the target, greatly stimulating the target's healing speed. Due to the intense pain it causes, it will put the target into a coma.</description>
+        <iconPath>UI/Abilities/UnnaturalHealing</iconPath>
+        <displayOrderInCategory>60</displayOrderInCategory>
+        <evolution>2</evolution>
+        <abilities>
+            <li>NzFlm_RapidHealingInjection</li>
+        </abilities>
+    </NzFaceLessManMod.EvolutionGeneDef>
+    
+    <!-- 尸体分裂 -->
+    <NzFaceLessManMod.EvolutionGeneDef MayRequire="Ludeon.RimWorld.Anomaly">
+        <defName>Nzflm_Ev_CorpseSplit</defName>
+        <label>corpse split</label>
+        <displayCategory>Nzflm_Gene_Ev_Anomaly</displayCategory>
+        <!-- 粉碎一具尸体，根据其体型，产生数个碎肉块(每0.5 * 3) -->
+        <description>Shatter a corpse, producing several flesh chunks based on its body size (3 chunks per 0.5 body size).</description>
+        <iconPath>UI/Icons/Abilities/ViewGenes</iconPath>
+        <displayOrderInCategory>70</displayOrderInCategory>
+        <evolution>2</evolution>
+        <abilities>
+            <li>NzFlm_CorpseSplit</li>
+        </abilities>
+    </NzFaceLessManMod.EvolutionGeneDef>
+</Defs>
