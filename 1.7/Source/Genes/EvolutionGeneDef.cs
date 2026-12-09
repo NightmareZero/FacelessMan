@@ -21,6 +21,17 @@ namespace NzFaceLessManMod
         // 是否可以在基因组中生成
         public new bool canGenerateInGeneSet = false;
 
+        /// <summary>
+        /// canGenerateInGeneSet 用的是 new 字段隐藏，XML 与字段初始化只能改到派生字段，
+        /// 而 GeneSet.CanAddGeneDuringGeneration / GeneUtility.GenerateGeneSet 读的是 GeneDef 上的那个，
+        /// 不同步的话进化基因会被随机生成进基因包。这里统一对齐。
+        /// </summary>
+        public override void ResolveReferences()
+        {
+            base.ResolveReferences();
+            base.canGenerateInGeneSet = canGenerateInGeneSet;
+        }
+
         // 前置要求
         public List<EvolutionGeneDef> requireGene = new();
 

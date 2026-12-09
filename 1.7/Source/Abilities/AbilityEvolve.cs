@@ -81,10 +81,7 @@ namespace NzFaceLessManMod
 
         public static void CleanOldGenes(Pawn target)
         {
-            for (int num = target.genes.Xenogenes.Count - 1; num >= 0; num--)
-            {
-                target.genes.RemoveGene(target.genes.Xenogenes[num]);
-            }
+            MorphUtil.CleanGenes(target, endogene: false, keepPhenotype: MorphUtil.HasDominantPhenotype(target));
         }
 
         /// <summary>
@@ -93,10 +90,7 @@ namespace NzFaceLessManMod
         /// </summary>
         public static void AddNewGenes(Pawn target, CustomXenotype xenotype)
         {
-            foreach (GeneDef gene in xenotype.genes)
-            {
-                target.genes.AddGene(gene, xenogene: !xenotype.inheritable);
-            }
+            MorphUtil.AddGenes(target, xenotype.genes, xenogene: !xenotype.inheritable, MorphUtil.HasDominantPhenotype(target));
         }
     }
 }

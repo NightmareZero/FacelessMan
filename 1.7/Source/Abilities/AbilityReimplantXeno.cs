@@ -145,7 +145,16 @@ namespace NzFaceLessManMod
             // 设置新基因
             AddNewGenes(target, xenotype);
             // 设置异种基因
-            target.genes.SetXenotype(xenotype);
+            if (MorphUtil.HasDominantPhenotype(target))
+            {
+                // SetXenotype 内部是 ClearXenogenes + 全量重新 AddGene，会把刚被显性表型
+                // 保留/过滤掉的基因全部推翻；这里只同步身份，不碰基因列表。
+                target.genes.SetXenotypeDirect(xenotype);
+            }
+            else
+            {
+                target.genes.SetXenotype(xenotype);
+            }
 
 
             // 添加基因不稳定hediff
@@ -169,9 +178,17 @@ namespace NzFaceLessManMod
         /// </summary>
         /// <param name="target"></param>
         /// <param name="isEndotype"></param>
-        public static void CleanOldGenes(Pawn target, bool isEndotype)
+        /// <param name="keepPhenotype">
+        /// 保留外观类基因与显性表型基因本体。
+        /// 只有“替换成新形态”时才开启；菜单里的“移除全部异种/谱系基因”是显式清空，照旧全删。
+        /// </param>
+        public static void CleanOldGenes(Pawn target, bool isEndotype, bool keepPhenotype = false)
         {
-            if (isEndotype)
+            if (keepPhenotype)
+            {
+                MorphUtil.CleanGenes(target, isEndotype, keepPhenotype: true);
+            }
+            else if (isEndotype)
             {
                 for (int num = target.genes.Endogenes.Count - 1; num >= 0; num--)
                 {
@@ -195,12 +212,13 @@ namespace NzFaceLessManMod
         /// <summary>
         /// 移除旧基因
         /// 根据xenoType的内源性移除谱系/异种基因
+        /// 携带显性表型时保留外观
         /// </summary>
         public static void CleanOldGenes(Pawn target, XenotypeDef xenotype)
         {
             // 获取谱系基因/异种基因flag
             bool isEndotype = xenotype.inheritable;
-            CleanOldGenes(target, isEndotype);
+            CleanOldGenes(target, isEndotype, keepPhenotype: MorphUtil.HasDominantPhenotype(target));
         }
 
         /// <summary>
@@ -209,10 +227,7 @@ namespace NzFaceLessManMod
         /// </summary>
         public static void AddNewGenes(Pawn target, XenotypeDef xenotype)
         {
-            foreach (GeneDef gene in xenotype.AllGenes)
-            {
-                target.genes.AddGene(gene, xenogene: !xenotype.inheritable);
-            }
+            MorphUtil.AddGenes(target, xenotype.AllGenes, xenogene: !xenotype.inheritable, MorphUtil.HasDominantPhenotype(target));
         }
 
         /// <summary>

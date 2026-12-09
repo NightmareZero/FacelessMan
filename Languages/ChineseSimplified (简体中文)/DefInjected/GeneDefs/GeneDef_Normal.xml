@@ -11,4 +11,7 @@
 
     <Nzflm_MaleOnly.label>仅限男性</Nzflm_MaleOnly.label>
     <Nzflm_MaleOnly.description>携带这个基因的人通常是男性。</Nzflm_MaleOnly.description>
+
+    <Nzflm_DominantPhenotype.label>显性表型</Nzflm_DominantPhenotype.label>
+    <Nzflm_DominantPhenotype.description>携带者的表型具有显性表达：任何变身注入的基因包中，外观类基因都不会生效。发型、发色、肤色、体型、头型与毛皮保持变身前的样子，不会被新形态覆盖。</Nzflm_DominantPhenotype.description>
 </LanguageData>

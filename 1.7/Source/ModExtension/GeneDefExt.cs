@@ -18,6 +18,9 @@ namespace NzFaceLessManMod
 
         public bool mustEndogene = false; // 必须是内源基因
 
+        // 显性表型：携带者的外观在变身类能力中保持原样(不剥离、不被新形态覆盖)
+        public bool dominantPhenotype = false;
+
         // 调整基因的位置
         private static bool CanAdd(Gene gene, Pawn pawn, GeneDefExt defExt)
         {

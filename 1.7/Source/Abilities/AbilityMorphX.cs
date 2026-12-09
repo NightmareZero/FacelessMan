@@ -173,6 +173,7 @@ namespace NzFaceLessManMod
 #if DEBUG
             Log.Message("flm: Add xenogene: " + xenotype.label);
 #endif
+            bool keepPhenotype = MorphUtil.HasDominantPhenotype(target);
 
             foreach (GeneDef gene in xenotype.AllGenes)
             {
@@ -183,7 +184,7 @@ namespace NzFaceLessManMod
 #if DEBUG
                 Log.Message("flm: Add gene: " + gene.label);
 #endif
-                target.genes.AddGene(gene, xenogene: true);
+                MorphUtil.AddGene(target, gene, xenogene: true, keepPhenotype);
             }
         }
 
@@ -193,10 +194,7 @@ namespace NzFaceLessManMod
         /// </summary>
         public static void CleanOldXenotype(Pawn target)
         {
-            for (int num = target.genes.Xenogenes.Count - 1; num >= 0; num--)
-            {
-                target.genes.RemoveGene(target.genes.Xenogenes[num]);
-            }
+            MorphUtil.CleanGenes(target, endogene: false, keepPhenotype: MorphUtil.HasDominantPhenotype(target));
         }
     }
 }

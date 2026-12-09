@@ -69,4 +69,22 @@
 			</li>
 		</modExtensions>
 	</GeneDef>
+
+	<!-- 显性表型：变身时保持携带者当前的外观。无技能、无属性效果，只作为变身类能力的基因注入开关。
+	     走无面人自己的进化点数池(Evolution.evolutionLimit，上限 30)，占用 1 点，不占原版基因组/复杂度点数；
+	     不在任何 XenotypeDef 的 genes 列表里，只能在“管理进化”界面里选。 -->
+	<NzFaceLessManMod.EvolutionGeneDef>
+		<defName>Nzflm_DominantPhenotype</defName>
+		<label>dominant phenotype</label>
+		<displayCategory>Nzflm_Gene_Ev_Base</displayCategory>
+		<description>Carriers keep their current phenotype through any transformation: the appearance genes contained in an injected gene pack are discarded instead of being applied, so the hairstyle, hair color, skin, body type, head and fur the carrier already has are never overwritten.</description>
+		<iconPath>UI/Icons/Abilities/Spy/ChameleonSkin</iconPath>
+		<displayOrderInCategory>50</displayOrderInCategory>
+		<evolution>1</evolution>
+		<modExtensions>
+			<li Class="NzFaceLessManMod.GeneDefExt">
+				<dominantPhenotype>true</dominantPhenotype>
+			</li>
+		</modExtensions>
+	</NzFaceLessManMod.EvolutionGeneDef>
 </Defs>
