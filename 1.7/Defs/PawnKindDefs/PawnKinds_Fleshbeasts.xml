@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 
-  <PawnKindDef Name="BaseFleshbeastKind" Abstract="True">
+  <PawnKindDef Name="BaseFleshbeastKind" Abstract="True" MayRequire="Ludeon.RimWorld.Anomaly">
     <defaultFactionDef>Entities</defaultFactionDef>
     <overrideDebugActionCategory>Entity</overrideDebugActionCategory>
     <meleeAttackInfectionPathways>
@@ -9,7 +9,7 @@
     </meleeAttackInfectionPathways>
   </PawnKindDef>
 
-  <PawnKindDef ParentName="BaseFleshbeastKind">
+  <PawnKindDef ParentName="BaseFleshbeastKind" MayRequire="Ludeon.RimWorld.Anomaly">
     <defName>FleshBeast</defName>
     <label>fleshbeast</label>
     <race>FleshBeast</race>
@@ -35,7 +35,7 @@
     </lifeStages>
   </PawnKindDef>
   
-  <PawnKindDef ParentName="BaseFleshbeastKind">
+  <PawnKindDef ParentName="BaseFleshbeastKind" MayRequire="Ludeon.RimWorld.Anomaly">
     <defName>FleshChunk</defName>
     <label>flesh chunk</label>
     <race>FleshChunk</race>

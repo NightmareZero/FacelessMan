@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
   <!-- 生物: 血肉野兽 -->
-  <ThingDef ParentName="BaseFleshbeast">
+  <ThingDef ParentName="BaseFleshbeast" MayRequire="Ludeon.RimWorld.Anomaly">
     <defName>FleshBeast</defName>
     <label>fleshbeast</label>
     <description>A powerful fleshbeast, large in size, with strong attack power and great vitality.</description>
@@ -120,7 +120,7 @@
   </ThingDef>
   
   <!-- 生物: 碎肉块 -->
-  <ThingDef ParentName="BaseFleshbeast">
+  <ThingDef ParentName="BaseFleshbeast" MayRequire="Ludeon.RimWorld.Anomaly">
     <defName>FleshChunk</defName>
     <label>flesh chunk</label>
     <description>A small chunk of flesh split from a corpse.</description>
