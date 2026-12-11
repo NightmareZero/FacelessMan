@@ -23,6 +23,7 @@ namespace NzFaceLessManMod
     {
         static string toggleDesc = "CommandToggleDraftDesc".Translate().ToString();
 
+        [HarmonyPostfix]
         public static IEnumerable<Gizmo> AddGizmoButton(IEnumerable<Gizmo> __result, Pawn __instance)
         {
             var pawn = __instance;

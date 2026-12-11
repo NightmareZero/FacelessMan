@@ -1,114 +1,112 @@
 using HarmonyLib;
 using RimWorld;
-using System.Reflection;
-using Verse;
-using System.Reflection.Emit;
 using System.Collections.Generic;
-using UnityEngine;
 using System.Linq;
-using System;
-using Verse.AI;
-using RimWorld.Planet;
+using UnityEngine;
+using Verse;
 
 namespace NzFaceLessManMod
 {
     /// <summary>
-    /// 这个方法用于处理基因展示界面
+    /// 把进化基因从原版基因页里摘出来，单独画一段。
+    ///
+    /// 1.7 的 GeneUIUtility.DrawSection 是 private static，没有实例字段可注入，
+    /// 原来的 ___xenogenes / ___xenogenesHeight 写法打不上补丁；而且它直接对
+    /// pawn 自己的基因列表做 RemoveAll，真生效了会把基因删掉。改成：
+    ///   RecacheGenes 之后过滤 GeneUIUtility 的静态显示缓存（每次重绘都重建，不碰 pawn 数据）
+    ///   DrawSection 之后补画进化基因那一段（curY / sectionHeight 是 ref 参数，能正常推进布局）
     /// </summary>
     [HarmonyPatch(typeof(GeneUIUtility))]
-    [HarmonyPatch("DrawSection")]
     public static class XenotypeUIPatch
     {
-        static XenotypeUIPatch()
+        private static readonly System.Reflection.FieldInfo XenogenesField =
+            AccessTools.Field(typeof(GeneUIUtility), "xenogenes");
+
+        private static readonly System.Reflection.FieldInfo EndogenesField =
+            AccessTools.Field(typeof(GeneUIUtility), "endogenes");
+
+        // 本帧被摘出来的进化基因，RecacheGenes 每帧都会重建
+        private static readonly List<Gene> evGenes = new List<Gene>();
+
+        [HarmonyPatch("RecacheGenes")]
+        [HarmonyPostfix]
+        public static void SplitEvolutionGenes(Thing target)
         {
-#if DEBUG
-            Log.Message("XenotypeUIPatch: loaded");
-#endif
+            evGenes.Clear();
+
+            // 非 pawn 走的是 geneDefs（基因编辑器 / 异种编辑器），不用处理
+            if (!(target is Pawn) || XenogenesField == null || EndogenesField == null)
+            {
+                return;
+            }
+
+            Extract(XenogenesField.GetValue(null) as List<Gene>);
+            Extract(EndogenesField.GetValue(null) as List<Gene>);
         }
 
-        public static List<Gene> flmEvGenes = new List<Gene>();
-        [HarmonyPrefix]
-        public static void Prefix(List<Gene> ___xenogenes, List<Gene> ___endogenes, bool xeno, ref int count)
+        private static void Extract(List<Gene> genes)
         {
-            // #if DEBUG
-            // Log.Message("flm: GeneUIUtility.DrawSection Prefix");
-            // #endif
-            if (xeno)
+            if (genes == null)
             {
-                var flmEvGenesX = ___xenogenes.Where(x => x.def is EvolutionGeneDef).ToList();
-
-                if (flmEvGenesX.Any())
-                {
-                    ___xenogenes.RemoveAll(x => x.def is EvolutionGeneDef);
-                    count = ___xenogenes.Count;
-                }
-
-                flmEvGenes.AddRange(flmEvGenesX);
-            } else
+                return;
+            }
+            // 倒序删除 + 头插，保持原有显示顺序
+            for (int i = genes.Count - 1; i >= 0; i--)
             {
-                flmEvGenes = ___endogenes.Where(x => x.def is EvolutionGeneDef).ToList();
-                if (flmEvGenes.Any())
+                if (genes[i].def is EvolutionGeneDef)
                 {
-                    ___endogenes.RemoveAll(x => x.def is EvolutionGeneDef);
-                    count = ___endogenes.Count;
+                    evGenes.Insert(0, genes[i]);
+                    genes.RemoveAt(i);
                 }
             }
         }
+
+        [HarmonyPatch("DrawSection")]
         [HarmonyPostfix]
-        public static void Postfix(Rect rect, bool xeno, ref float curY, Rect containingRect, ref float ___xenogenesHeight, ref float ___endogenesHeight)
+        public static void DrawEvolutionSection(Rect rect, bool xeno, ref float curY, ref float sectionHeight,
+            Rect containingRect)
         {
-            if (xeno && flmEvGenes.Any())
+            if (!xeno || evGenes.Count == 0)
             {
-                DrawSection(rect, flmEvGenes.Count, ref curY, ref ___xenogenesHeight, delegate (int i, Rect r)
-                {
-                    GeneUIUtility.DrawGene(flmEvGenes[i], r, GeneType.Xenogene);
-                }, containingRect);
-            } 
-            // else if (!xeno && flmEvGenes.Any())
-            // {
-            //     DrawSection(rect, flmEvGenes.Count, ref curY, ref ___endogenesHeight, delegate (int i, Rect r)
-            //     {
-            //         GeneUIUtility.DrawGene(flmEvGenes[i], r, GeneType.Endogene);
-            //     }, containingRect);
-            // }
+                return;
+            }
+
+            DrawSection(rect, ref curY, ref sectionHeight, containingRect);
         }
 
-
-        private static void DrawSection(Rect rect, int count, ref float curY, ref float sectionHeight,
-            Action<int, Rect> drawer, Rect containingRect)
+        // 布局照抄原版 GeneUIUtility.DrawSection，只是标题和内容换掉
+        private static void DrawSection(Rect rect, ref float curY, ref float sectionHeight, Rect containingRect)
         {
-            Widgets.Label(10f, ref curY, rect.width, "nzflm.evolutionGene".Translate(), "nzflm.evolutionGeneDesc".Translate());
+            int count = evGenes.Count;
+            Widgets.Label(10f, ref curY, rect.width, "nzflm.evolutionGene".Translate(),
+                "nzflm.evolutionGeneDesc".Translate());
+
             float num = curY;
-            Rect rect2 = new Rect(rect.x, curY, rect.width, sectionHeight);
-            Widgets.DrawMenuSection(rect2);
             float num2 = (rect.width - 12f - 630f - 36f) / 2f;
+            int rows = (count - 1) / 6;
+            float blockHeight = num2 * 2f + (float)(rows + 1) * 90f + (float)rows * 6f;
+            Widgets.DrawMenuSection(new Rect(rect.x, num, rect.width, blockHeight));
             curY += num2;
-            int num3 = 0;
-            int num4 = 0;
+
             for (int i = 0; i < count; i++)
             {
-                if (num4 >= 6)
+                int row = i / 6;
+                int col = i % 6;
+                Rect box = new Rect(num2 + (float)col * 96f, curY + (float)row * 96f, 90f, 90f);
+                if (containingRect.Overlaps(box))
                 {
-                    num4 = 0;
-                    num3++;
-                }
-                else if (i > 0)
-                {
-                    num4++;
-                }
-                Rect rect3 = new Rect(num2 + (float)num4 * 90f + (float)num4 * 6f, curY + (float)num3 * 90f + (float)num3 * 6f, 90f, 90f);
-                if (containingRect.Overlaps(rect3))
-                {
-                    drawer(i, rect3);
+                    GeneUIUtility.DrawGene(evGenes[i], box, GeneType.Xenogene);
                 }
             }
-            curY += (float)(num3 + 1) * 90f + (float)num3 * 6f + num2;
+
+            curY = num + blockHeight;
+
             if (Event.current.type == EventType.Layout)
             {
-                sectionHeight = curY - num;
+                // vanilla 刚把这个字段设成外源基因段的高度，这里要累加而不是覆盖
+                sectionHeight += blockHeight;
             }
         }
-
     }
 
     /// <summary>

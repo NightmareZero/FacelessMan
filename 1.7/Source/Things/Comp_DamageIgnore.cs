@@ -5,6 +5,10 @@ using UnityEngine;
 
 namespace NzFaceLessManMod
 {
+    // bubbleMat 是懒加载的（首次绘制时才 MaterialPool.MatFrom，本来就在主线程），
+    // 加这个特性只是让 StaticConstructorOnStartupUtility 的静态资源扫描不再报
+    // "probably needs a StaticConstructorOnStartup attribute" 警告
+    [StaticConstructorOnStartup]
     public class ThingComp_DamageIgnore : ThingComp
     {
         public float chance = 0.34f; // 34% chance to ignore damage
