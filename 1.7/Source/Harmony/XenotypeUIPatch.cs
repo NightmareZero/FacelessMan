@@ -15,13 +15,14 @@ namespace NzFaceLessManMod
     /// pawn 自己的基因列表做 RemoveAll，真生效了会把基因删掉。改成：
     ///   RecacheGenes 之后过滤 GeneUIUtility 的静态显示缓存（每次重绘都重建，不碰 pawn 数据）
     ///   DrawSection 之后补画进化基因那一段（curY / sectionHeight 是 ref 参数，能正常推进布局）
+    ///
+    /// 只过滤内源基因：进化性状是通过 pawn.genes.AddGene(gene, false) 整合成内源的，
+    /// 外源列表里出现进化基因（旧档或其他 mod 写的）就按它实际归属留在外源区，
+    /// 这样原版也能自己判断该不该显示“未植入异种胚芽”，不会被这里误伤。
     /// </summary>
     [HarmonyPatch(typeof(GeneUIUtility))]
     public static class XenotypeUIPatch
     {
-        private static readonly System.Reflection.FieldInfo XenogenesField =
-            AccessTools.Field(typeof(GeneUIUtility), "xenogenes");
-
         private static readonly System.Reflection.FieldInfo EndogenesField =
             AccessTools.Field(typeof(GeneUIUtility), "endogenes");
 
@@ -35,12 +36,11 @@ namespace NzFaceLessManMod
             evGenes.Clear();
 
             // 非 pawn 走的是 geneDefs（基因编辑器 / 异种编辑器），不用处理
-            if (!(target is Pawn) || XenogenesField == null || EndogenesField == null)
+            if (!(target is Pawn) || EndogenesField == null)
             {
                 return;
             }
 
-            Extract(XenogenesField.GetValue(null) as List<Gene>);
             Extract(EndogenesField.GetValue(null) as List<Gene>);
         }
 
@@ -95,7 +95,8 @@ namespace NzFaceLessManMod
                 Rect box = new Rect(num2 + (float)col * 96f, curY + (float)row * 96f, 90f, 90f);
                 if (containingRect.Overlaps(box))
                 {
-                    GeneUIUtility.DrawGene(evGenes[i], box, GeneType.Xenogene);
+                    // 进化基因实际是内源基因，用 Endogene 底图
+                    GeneUIUtility.DrawGene(evGenes[i], box, GeneType.Endogene);
                 }
             }
 
