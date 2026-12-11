@@ -16,4 +16,4 @@ set "DOTNET=dotnet"
 if exist "%USERPROFILE%\.dotnet-sdk10\dotnet.exe" set "DOTNET=%USERPROFILE%\.dotnet-sdk10\dotnet.exe"
 
 REM build dll with specified configuration
-"%DOTNET%" build 1.7 -c %BUILD_CONFIG%
+"%DOTNET%" build 1.7 -c %BUILD_CONFIG%

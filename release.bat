@@ -62,7 +62,7 @@ xcopy /E /I /Y .\Languages "%REL%\Languages"
 echo ===== Textures: merge only, keep .dds.zstd =====
 xcopy /E /I /Y .\Textures "%REL%\Textures"
 
-echo ===== loadFolders: dev version wins (v1.7 -> ./1.7) =====
+echo ===== loadFolders: dev version wins (v1.7 -^> ./1.7) =====
 copy /Y .\loadFolders.xml "%REL%\loadFolders.xml" >nul
 if errorlevel 1 goto :fail
 powershell -NoProfile -Command "$p='%REL%\loadFolders.xml'; $t=[IO.File]::ReadAllText($p); [IO.File]::WriteAllText($p, $t, (New-Object System.Text.UTF8Encoding($false)))"
