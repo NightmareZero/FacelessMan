@@ -36,7 +36,17 @@
 			<li Class="NzFaceLessManMod.CompProperties_AbilityReimplantXeno" />
 		</comps>
 	</AbilityDef>
-	<AbilityDef>
+	<AbilityDef Name="NzFlm_MorphBase" Abstract="True">
+		<modExtensions>
+			<li Class="NzFaceLessManMod.AbilityDefExt">
+				<!-- 异种变身和内源变身共用：填写不复制的 GeneDef defName。 -->
+				<excludedMorphGenes>
+					<li MayRequire="Ludeon.RimWorld.Biotech">XenogermReimplanter</li>
+				</excludedMorphGenes>
+			</li>
+		</modExtensions>
+	</AbilityDef>
+	<AbilityDef ParentName="NzFlm_MorphBase">
 		<defName>Flm_Morphing</defName>
 		<label>xenotype morph</label>
 		<cooldownTicksRange>15000</cooldownTicksRange>
@@ -76,7 +86,7 @@
 			</li>
 		</comps>
 	</AbilityDef>
-	<AbilityDef>
+	<AbilityDef ParentName="NzFlm_MorphBase">
 		<defName>Flm_MorphingE</defName>
 		<label>endogenous morph</label>
 		<cooldownTicksRange>15000</cooldownTicksRange>

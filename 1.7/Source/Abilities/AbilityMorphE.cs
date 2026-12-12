@@ -132,8 +132,13 @@ namespace NzFaceLessManMod
 #endif
             bool keepPhenotype = MorphUtil.HasDominantPhenotype(target);
 
+            var excludedGenes = DefsOf.Flm_MorphingE.GetModExtension<AbilityDefExt>()?.excludedMorphGenes;
             foreach (GeneDef gene in xenotype.AllGenes)
             {
+                if (excludedGenes?.Contains(gene) == true)
+                {
+                    continue;
+                }
 #if DEBUG
                 Log.Message("flm: Add gene: " + gene.label);
 #endif

@@ -24,6 +24,7 @@ namespace NzFaceLessManMod
 
         // 变身技能(异种)
         public static AbilityDef Flm_Morphing;
+        public static AbilityDef Flm_MorphingE;
 
 
         // 进化技能冷却时间

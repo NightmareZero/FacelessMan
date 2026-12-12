@@ -7,6 +7,8 @@ namespace NzFaceLessManMod
 {
     public class AbilityDefExt : DefModExtension
     {
+        public List<GeneDef> excludedMorphGenes;
+
         // 充能加成属性
         public List<StatModifier> chargeAddStatModifiers = new List<StatModifier>();
 
